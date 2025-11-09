@@ -1,0 +1,88 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    row-gap: 30px;
+
+    &__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        button {
+            transition: all 0.3s;
+            color: @brown;
+
+            &:hover {
+                color: @light_orange;
+            }
+        }
+    }
+
+    &__error {
+        color: @light_orange;
+        font-size: 14px;
+        margin-inline: auto;
+    }
+
+    &__fields {
+        margin-bottom: 20px;
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        row-gap: 15px;
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        row-gap: 4px;
+
+        div{
+            position: relative;
+        }
+    }
+
+    &__label {
+        font-size: 12px;
+        color: rgb(152, 152, 152);
+
+        &--error{
+            color: @light_orange;
+        }
+
+        &--count{
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+        }
+
+        span{
+            color: @light_orange;
+        }
+    }
+
+    &__input {
+        width: 100%;
+    }
+
+    &__textarea {
+        width: 100%;
+        border: 1px solid @light_green;
+        padding: 10px 15px;
+        height: 150px;
+        resize: none;
+    }
+
+    &__btn {
+        align-self: flex-end;
+    }
+
+    &__actions{
+        display: flex;
+        justify-content: space-between;
+        column-gap: 30px;
+        align-items: center;
+    }
+}

@@ -1,0 +1,228 @@
+<template>
+    <div class="modal">
+        <div @click.stop class="modal__content">
+            <form @submit.prevent class="form">
+                <div class="form__top">
+                    <h4 class="form__title">Регистрация</h4>
+                </div>
+                <span class="form__error" v-if="error">{{ error }}</span>
+                <div class="form__fields">
+                    <ul class="form__list">
+                        <li class="form__item">
+                            <label class="form__label"><span>*</span>Email</label>
+                            <MyInput
+                                class="form__input"
+                                placeholder="email@gmail.com"
+                                v-model="registForm.email"
+                                @blur="validateEmail"
+                            />
+                            <span class="form__label form__label--error" v-if="errorEmail">{{
+                                errorEmail
+                            }}</span>
+                        </li>
+                        <li class="form__item">
+                            <label class="form__label"><span>*</span>Пароль</label>
+                            <MyInput
+                                class="form__input"
+                                placeholder="12345678"
+                                type="password"
+                                v-model="registForm.password"
+                                @blur="validatePassword"
+                            />
+                            <span class="form__label form__label--error" v-if="errorPassword">{{
+                                errorPassword
+                            }}</span>
+                        </li>
+                        <li class="form__item">
+                            <label class="form__label"><span>*</span>Пароль</label>
+                            <MyInput
+                                class="form__input"
+                                placeholder="12345678"
+                                type="password"
+                                v-model="registForm.repeat_password"
+                                @blur="validateRepeatPassword"
+                            />
+                            <span
+                                class="form__label form__label--error"
+                                v-if="errorRepeatPassword"
+                                >{{ errorRepeatPassword }}</span
+                            >
+                        </li>
+                    </ul>
+                </div>
+                <div class="form__actions">
+                    <router-link to="/login" class="auth__link">Уже есть аккаунт?</router-link>
+                    <MyButton class="form__btn" type="button" @click="register"
+                    >Зарегистрироваться</MyButton
+                >
+                </div>
+            </form>
+        </div>
+    </div>
+</template>
+
+<script>
+import { API_URL } from "@/api.config";
+import AuthForm from "@/components/AuthForm.vue";
+import MyButton from "@/components/UI/MyButton.vue";
+import MyInput from "@/components/UI/MyInput.vue";
+
+export default {
+    components: { MyInput, MyButton, AuthForm },
+    data() {
+        return {
+            registForm: {
+                email: "",
+                password: "",
+                repeat_password: "",
+            },
+            errorEmail: "",
+            errorPassword: "",
+            errorRepeatPassword: "",
+            error: "",
+        };
+    },
+    methods: {
+        async register() {
+            this.validateEmail();
+            this.validatePassword();
+            this.validateRepeatPassword();
+
+            if (this.errorEmail || this.errorPassword || this.errorRepeatPassword) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/user/create`, {
+                    method: "POST",
+                    body: JSON.stringify(this.registForm),
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                });
+
+                if (!response.ok) {
+                    if (response.status === 400) {
+                        this.error = "Пользователь с таким Email уже зарегистрирован";
+                        return;
+                    }
+                    throw new Error("Статус ответа: ", response.status);
+                }
+
+                console.log(response);
+
+                const result = await response.json();
+                localStorage.setItem("token", result.token);
+                this.$router.push("/");
+            } catch (e) {
+                console.log("Ошибка авторизации", e);
+            }
+        },
+        validateEmail() {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!this.registForm.email) {
+                this.errorEmail = "Email обязателен";
+            } else if (!emailPattern.test(this.registForm.email)) {
+                this.errorEmail = "Введите корректный Email";
+            } else {
+                this.errorEmail = "";
+            }
+        },
+        validatePassword() {
+            const password = this.registForm.password;
+            if (!password) {
+                this.errorPassword = "Пароль обязателен";
+            } else if (password.length !== 8) {
+                this.errorPassword = "Пароль должен быть длиной ровно 8 символов";
+            } else if (/\s/.test(password)) {
+                this.errorPassword = "Пароль не должен содержать пробелов";
+            } else {
+                this.errorPassword = "";
+            }
+        },
+        validateRepeatPassword() {
+            if (!this.registForm) {
+                this.errorRepeatPassword = "Поле обязательно обязателен";
+            } else if (this.registForm.repeat_password !== this.registForm.password) {
+                this.errorRepeatPassword = "Пароли не совпадают";
+            } else {
+                this.errorRepeatPassword = "";
+            }
+        },
+    },
+};
+</script>
+
+<style lang="less">
+.auth {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    // padding: 90px 100px 50px;
+    background-color: fade(@brown, 30%);
+    overflow-y: auto;
+    z-index: 110;
+
+    &__wrapper {
+        box-sizing: border-box;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        width: 100%;
+        max-width: 544px;
+        margin: auto;
+        background-color: @light_gray;
+        padding: 20px 72px 40px;
+        border-radius: 24px;
+    }
+
+    &__title {
+        position: relative;
+        padding-top: 84px;
+
+        &::after {
+            content: "";
+            position: absolute;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(#ade3fa, #4886e8);
+            top: 0;
+            left: calc(50% - 28px);
+        }
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        padding-inline: 36px;
+        gap: 32px;
+        width: 100%;
+    }
+
+    &__form-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    &__link {
+        color: @light_orange;
+        transition: all 0.3s;
+
+        &:hover {
+            @media (hover: hover) {
+                color: @dark_orange;
+            }
+        }
+    }
+}
+</style>
