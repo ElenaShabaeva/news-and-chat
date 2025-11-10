@@ -1,29 +1,21 @@
-# .
+# news-and-chat 
 
-This template should help get you started developing with Vue 3 in Vite.
+Учебный проект в рамках дисциплины "Разработка интернет приложений", в рамках которого был разработан сайт для сохранения своих новостных постов, а также чатом для общения
 
-## Recommended IDE Setup
+### О проекте
+Проект представляет собой web-приложение, в котором пользователь может:
+- зарегистрироваться / авторизоваться 
+- просматривать свои новостные посты
+- добавлять новостные посты
+- редактировать новостные посты
+- удалять новостные посты
+- присоединиться в чат (у чата только одна общая комната) для общения
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
+### Стек технологий
+- vue
+- vue-router - маршрутизация
+- axios - запросы на сервер
+- less - препроцессор стилей
+- JavaScript (ES6+)
+- vite - сборщик проекта
+- websocket - для реализации чата

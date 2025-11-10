@@ -39,7 +39,7 @@ import MyModalForm from "@/components/UI/MyModalForm.vue";
 import CreatePostForm from "@/components/CreatePostForm.vue";
 import UpdatePostForm from "@/components/UpdatePostForm.vue";
 import MyToaster from "@/components/UI/MyToaster.vue";
-import { API_URL } from "@/api.config";
+import { API_URL } from "../../api.config";
 
 export default {
     components: { PostList, MyButton, MyModalForm, CreatePostForm, UpdatePostForm, MyToaster },

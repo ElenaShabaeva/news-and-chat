@@ -62,7 +62,7 @@
 </template>
 
 <script>
-import { API_URL } from "@/api.config";
+import { API_URL } from "../../api.config";
 import AuthForm from "@/components/AuthForm.vue";
 import MyButton from "@/components/UI/MyButton.vue";
 import MyInput from "@/components/UI/MyInput.vue";
